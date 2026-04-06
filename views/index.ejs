@@ -1,0 +1,45 @@
+<!--
+  EJS TAG TYPES (shown with EJS escapes so the template parses):
+  <%% code %%>   — Executes JS, outputs nothing. Use for loops, if/else, variable assignments.
+  <%%= expr %%>  — Outputs the value, HTML-escaped. Use for displaying text/data safely.
+  <%%- expr %%>  — Outputs the value, raw/unescaped. Use only for trusted HTML strings.
+
+  WHY <%%= %%> FOR THE TERNARY:
+  A ternary is an expression that returns a value to display.
+  <%% %%> runs code silently — nothing gets printed.
+  <%%= %%> runs the expression AND prints the result (HTML-escaped for safety).
+
+  Note: Hash-style EJS comments end at the first closing tag, so lines that contain
+  literal tag examples cannot use that comment form — use HTML comments and escapes above.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EJS Ternary Operator</title>
+</head>
+<body>
+
+  <h1>EJS Ternary Operator Demo</h1>
+
+  <!-- APPROACH 1: Ternary operator inside <%= %> -->
+  <h2>Ternary Version</h2>
+  <% for (let i = 0; i < sorted.length; i++) { %>
+    <div>
+      <%= sorted[i].isGist ? 'This is a Gist' : 'This is a Repo' %>
+      &mdash; <em><%= sorted[i].name %></em>
+    </div>
+  <% } %>
+
+  <!-- APPROACH 2: if/else using <% %> blocks -->
+  <h2>if/else Version</h2>
+  <% for (let i = 0; i < sorted.length; i++) { %>
+    <% if (sorted[i].isGist) { %>
+      <p>This is a Gist &mdash; <em><%= sorted[i].name %></em></p>
+    <% } else { %>
+      <p>This is a Repo &mdash; <em><%= sorted[i].name %></em></p>
+    <% } %>
+  <% } %>
+
+</body>
+</html>
